@@ -19,6 +19,12 @@ jobs:
         with:
           agda-version: '2.9.0'
           agda-stdlib-version: '2.4.1'
+      - uses: actions/checkout@v6
+        with:
+          repository: verify-right/agda-number-theory
+          ref: 3adf6272146f6f68f26876116d3d721624bf8199
+          path: _deps/agda-number-theory
+      - run: echo "$GITHUB_WORKSPACE/_deps/agda-number-theory/agda-number-theory.agda-lib" >> "${{ steps.agda.outputs.agda-dir }}/libraries"
       - uses: actions/cache@v4
         with:
           path: ${{ steps.agda.outputs.agda-dir }}/libraries.d/agda-stdlib-2.4.1/_build
